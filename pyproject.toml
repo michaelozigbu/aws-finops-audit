@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aws-finops-audit"
+version = "0.1.0"
+description = "Read-only scanner that finds wasted AWS spend and prices it in dollars."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [{ name = "Sift Cloud" }]
+keywords = ["aws", "finops", "cost-optimization", "cloud-cost", "boto3"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Environment :: Console",
+  "Topic :: System :: Systems Administration",
+]
+dependencies = ["boto3>=1.28"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "moto[ec2,elbv2,elb,rds,s3,logs,cloudwatch,sts]>=5"]
+
+[project.urls]
+Homepage = "https://sift-cloud.vercel.app"
+
+[project.scripts]
+aws-finops-audit = "aws_finops_audit.cli:main"
+sift-audit = "aws_finops_audit.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["aws_finops_audit*"]
