@@ -44,10 +44,10 @@ Biggest wins first
 
 ## Quick start
 
-You need Python 3.9+ and AWS credentials that can read your account, the same ones the AWS CLI uses.
+You need Python 3.10+ and AWS credentials that can read your account, the same ones the AWS CLI uses.
 
 ```bash
-pip install git+https://github.com/sift-cloud/aws-finops-audit
+pip install git+https://github.com/michaelozigbu/aws-finops-audit
 aws-finops-audit
 ```
 
@@ -63,7 +63,7 @@ aws-finops-audit --profile prod
 Want to see the report first, with no AWS account? Run the demo. It builds a fake account in memory:
 
 ```bash
-git clone https://github.com/sift-cloud/aws-finops-audit && cd aws-finops-audit
+git clone https://github.com/michaelozigbu/aws-finops-audit && cd aws-finops-audit
 pip install -e ".[dev]"
 python examples/demo.py
 ```
@@ -160,7 +160,7 @@ jobs:
         with:
           role-to-assume: arn:aws:iam::123456789012:role/sift-audit-readonly
           aws-region: us-east-1
-      - run: pip install git+https://github.com/sift-cloud/aws-finops-audit
+      - run: pip install git+https://github.com/michaelozigbu/aws-finops-audit
       - run: aws-finops-audit --format markdown -o audit.md --fail-over 500
       - uses: actions/upload-artifact@v4
         if: always()
